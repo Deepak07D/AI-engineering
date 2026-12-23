@@ -1,0 +1,14 @@
+messages = [{"role": "system", "content": "You are a friendly assistant."}]   # 1. start with the system role
+
+while True:                                                                   # 2. loop forever
+    user_prompt = input("You: ")                                              # 3. read user input
+    if user_prompt == "bye":                                                  # 4. exit condition
+        break
+
+    messages.append({"role": "user", "content": user_prompt})                 # 5. add user message to history
+
+    response = ollama.chat(model=model_name, messages=messages)               # 6. send FULL history
+    response = response.message.content                                       # 7. extract the text
+
+    print("Assistant:", response)
+    messages.append({"role": "assistant", "content": response})               # 8. add AI reply to history
